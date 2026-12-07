@@ -436,3 +436,82 @@ header#desktop-navbar,
     margin-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* ──────────────────────────────────────────────
+   CHRISTMAS THEME (html.christmas)
+────────────────────────────────────────────── */
+html.christmas.dark body {
+  background-color: #06110e;
+}
+
+html.christmas.light body {
+  background-color: #fdf8f7;
+}
+
+html.christmas .glass-modern-card,
+html.christmas .frosted-glass-card {
+  border-color: rgba(220, 38, 38, 0.18);
+  box-shadow: 0 8px 28px -6px rgba(153, 27, 27, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+}
+
+html.christmas.dark .glass-modern-card,
+html.christmas.dark .frosted-glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.06) 0%,
+    rgba(255, 255, 255, 0.035) 50%,
+    rgba(220, 38, 38, 0.05) 100%
+  );
+  border-color: rgba(52, 211, 153, 0.18);
+  box-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+html.christmas .glass-modern-card:hover,
+html.christmas .frosted-glass-card:hover {
+  border-color: rgba(220, 38, 38, 0.42);
+  box-shadow: 0 12px 36px -6px rgba(220, 38, 38, 0.18), inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+}
+
+html.christmas.dark .glass-modern-card:hover,
+html.christmas.dark .frosted-glass-card:hover {
+  border-color: rgba(248, 113, 113, 0.35);
+  box-shadow: 0 16px 46px -8px rgba(0, 0, 0, 0.78), 0 0 22px -10px rgba(16, 185, 129, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+}
+
+html.christmas.dark .glass-modern-header,
+html.christmas.dark .frosted-glass-header,
+html.christmas.dark .glass-sticky-header {
+  background: linear-gradient(180deg, rgba(6, 17, 14, 0.9) 0%, rgba(6, 17, 14, 0.76) 80%, rgba(6, 17, 14, 0.5) 100%) !important;
+  border-bottom: 1px solid rgba(52, 211, 153, 0.14) !important;
+}
+
+html.christmas.dark .glass-modern-dock {
+  background: rgba(7, 18, 15, 0.92);
+  border-color: rgba(52, 211, 153, 0.16);
+}
+
+html.christmas .glass-gold-btn {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  box-shadow: 0 8px 24px -6px rgba(220, 38, 38, 0.35), 0 2px 10px -2px rgba(251, 191, 36, 0.4);
+}
+
+@keyframes christmas-twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+}
+
+.christmas-bulb {
+  animation: christmas-twinkle 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-bulb {
+    animation: none;
+  }
+}

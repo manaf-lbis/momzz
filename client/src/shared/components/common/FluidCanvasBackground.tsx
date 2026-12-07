@@ -10,7 +10,7 @@ import { useTheme } from '../../../features/auth/context/ThemeContext';
  *   using crisp contrast without any blinding or muddy glowing spots.
  */
 export const ModernAppBackground: React.FC = () => {
-  const { theme } = useTheme();
+  const { theme, christmasMode } = useTheme();
   const isDark = theme === 'dark';
 
   return (
@@ -29,9 +29,13 @@ export const ModernAppBackground: React.FC = () => {
       {/* ── Base Canvas Background ── */}
       <div
         className={`absolute inset-0 transition-opacity duration-700 ${
-          isDark
-            ? 'bg-[#080911]'
-            : 'bg-gradient-to-br from-[#fbf8f7] via-[#f7f3f1] to-[#f4eeea]'
+          christmasMode
+            ? isDark
+              ? 'bg-gradient-to-br from-[#06110e] via-[#081512] to-[#14090c]'
+              : 'bg-gradient-to-br from-[#fdf8f7] via-[#f6faf8] to-[#fdf3f2]'
+            : isDark
+              ? 'bg-[#080911]'
+              : 'bg-gradient-to-br from-[#fbf8f7] via-[#f7f3f1] to-[#f4eeea]'
         }`}
       />
 
@@ -93,11 +97,27 @@ export const ModernAppBackground: React.FC = () => {
         }}
       />
 
+      {/* ── Christmas Festive Ambient Glows ── */}
+      {christmasMode && isDark && (
+        <>
+          <div className="absolute -top-32 -left-32 w-[420px] sm:w-[580px] h-[420px] sm:h-[580px] rounded-full blur-[110px] pointer-events-none bg-emerald-700/20" />
+          <div className="absolute -bottom-36 -right-36 w-[440px] sm:w-[620px] h-[440px] sm:h-[620px] rounded-full blur-[120px] pointer-events-none bg-red-700/20" />
+        </>
+      )}
+
       {/* ── Light Mode Delicate Warmth ── */}
       {!isDark && (
         <>
-          <div className="absolute -top-32 -left-32 w-[380px] sm:w-[550px] h-[380px] sm:h-[550px] rounded-full blur-[90px] sm:blur-[110px] pointer-events-none bg-rose-300/25" />
-          <div className="absolute -bottom-36 -right-36 w-[420px] sm:w-[600px] h-[420px] sm:h-[600px] rounded-full blur-[100px] sm:blur-[120px] pointer-events-none bg-amber-200/35" />
+          <div
+            className={`absolute -top-32 -left-32 w-[380px] sm:w-[550px] h-[380px] sm:h-[550px] rounded-full blur-[90px] sm:blur-[110px] pointer-events-none ${
+              christmasMode ? 'bg-emerald-300/25' : 'bg-rose-300/25'
+            }`}
+          />
+          <div
+            className={`absolute -bottom-36 -right-36 w-[420px] sm:w-[600px] h-[420px] sm:h-[600px] rounded-full blur-[100px] sm:blur-[120px] pointer-events-none ${
+              christmasMode ? 'bg-red-300/25' : 'bg-amber-200/35'
+            }`}
+          />
           <div
             className="absolute inset-0 pointer-events-none opacity-50"
             style={{

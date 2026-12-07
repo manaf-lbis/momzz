@@ -10,8 +10,11 @@ import { useAppSelector } from '../../../shared/hooks/useAppSelector';
 import { AnimatedThemeToggle } from '../../../shared/components/magicui/AnimatedThemeToggle';
 import { Meteors } from '../../../shared/components/magicui/Meteors';
 import { TermsAndConditionsModal } from '../../../shared/components/legal/TermsAndConditionsModal';
+import { useTheme } from '../context/ThemeContext';
+import { SantaClausIllustration, ChristmasLightsBar } from '../../../shared/components/christmas/SantaClausIllustration';
 
 export const AuthPage = () => {
+  const { christmasMode } = useTheme();
   const location = useLocation();
   const [isLogin, setIsLogin] = useState(location.pathname !== '/register');
   const [formData, setFormData] = useState({
@@ -125,15 +128,27 @@ export const AuthPage = () => {
           initial={{ opacity: 0, y: -15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="text-center mb-6"
+          className="text-center mb-5"
         >
-          <img
-            src="/logo.png"
-            alt="MOMZ'Z AUTOMOTIVE"
-            className="w-16 h-16 rounded-2xl object-cover bg-black border border-slate-200 dark:border-white/10 shadow-2xl mx-auto mb-3"
-          />
+          {christmasMode ? (
+            <div className="flex flex-col items-center">
+              <div className="relative flex items-center justify-center mb-2">
+                <SantaClausIllustration />
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/15 dark:bg-red-500/20 border border-red-500/30 text-red-700 dark:text-red-300 text-[10px] font-mono font-bold uppercase tracking-wider mb-2">
+                <Sparkles className="w-3 h-3 text-amber-500" />
+                <span>Season&apos;s Greetings • Happy Holidays</span>
+              </span>
+            </div>
+          ) : (
+            <img
+              src="/logo.png"
+              alt="MOMZ'Z AUTOMOTIVE"
+              className="w-16 h-16 rounded-2xl object-cover bg-black border border-slate-200 dark:border-white/10 shadow-2xl mx-auto mb-3"
+            />
+          )}
           <h1 className="text-2xl font-black tracking-tight uppercase text-slate-900 dark:text-white">
-            MOMZ<span className="text-amber-500 dark:text-amber-400">'Z</span> AUTO GARAGE
+            MOMZ<span className={christmasMode ? 'text-red-600 dark:text-red-400' : 'text-amber-500 dark:text-amber-400'}>&apos;Z</span> AUTO GARAGE
           </h1>
           <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">Vehicle &amp; Task Command Center</p>
         </motion.div>
@@ -143,8 +158,13 @@ export const AuthPage = () => {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.3 }}
-          className="relative w-full max-w-sm sm:rounded-3xl sm:glass-modern-card sm:p-6 sm:shadow-2xl sm:overflow-hidden p-1 bg-transparent border-0 shadow-none"
+          className={`relative w-full max-w-sm sm:rounded-3xl sm:glass-modern-card sm:p-6 sm:shadow-2xl sm:overflow-hidden p-1 bg-transparent border-0 shadow-none ${
+            christmasMode ? 'sm:border-red-500/25 dark:sm:border-emerald-400/25' : ''
+          }`}
         >
+          {christmasMode && (
+            <ChristmasLightsBar className="hidden sm:flex -mt-2 mb-3 border-b border-slate-200/40 dark:border-white/5 pb-2" />
+          )}
           {/* Toggle Switch */}
           <div className="grid grid-cols-2 p-1 bg-white/80 dark:bg-white/5 rounded-2xl border border-slate-200/80 dark:border-white/10 mb-5 shadow-2xs">
             <button
