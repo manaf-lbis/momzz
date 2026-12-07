@@ -27,6 +27,9 @@ import {
   RefreshCw,
   AlertCircle,
   Wallet,
+  Snowflake,
+  TreePine,
+  Sparkles,
 } from 'lucide-react';
 import { useAppDispatch } from '../../../shared/hooks/useAppDispatch';
 import { logout, updateUser } from '../../auth/store/authSlice';
@@ -44,10 +47,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Meteors } from '../../../shared/components/magicui/Meteors';
 import { AnimatedThemeToggle } from '../../../shared/components/magicui/AnimatedThemeToggle';
 import { PageHeader } from '../../../shared/components/common/PageHeader';
+import { useTheme } from '../../auth/context/ThemeContext';
+import { ChristmasLightsBar } from '../../../shared/components/christmas/SantaClausIllustration';
 
 export const ProfilePage: React.FC = () => {
   const navigate = useNavigate();
   const { user, isAdmin } = useAuth();
+  const { christmasMode, toggleChristmasMode, snowEnabled, toggleSnow } = useTheme();
   const dispatch = useAppDispatch();
   const [logoutApi, { isLoading: isLoggingOut }] = useLogoutApiMutation();
   const { data: meData } = useGetMeQuery();
@@ -181,7 +187,11 @@ export const ProfilePage: React.FC = () => {
         <PageHeader
           backTo="/dashboard"
           title="Profile & Preferences"
-          description="Account settings, theme appearance, and garage access"
+          description={
+            christmasMode
+              ? 'Holiday Edition • Account settings, snow animation & theme appearance'
+              : 'Account settings, theme appearance, and garage access'
+          }
         />
 
         {/* 2-Column Grid */}
@@ -189,7 +199,14 @@ export const ProfilePage: React.FC = () => {
           {/* ── LEFT COLUMN: Identity & Quick Toggles ── */}
           <div className="lg:col-span-5 space-y-4">
             {/* Identity Card */}
-            <section className="relative overflow-hidden rounded-3xl glass-modern-card p-5 shadow-xl space-y-4 transition-colors">
+            <section
+              className={`relative overflow-hidden rounded-3xl glass-modern-card p-5 shadow-xl space-y-4 transition-colors ${
+                christmasMode ? 'border border-red-500/20 dark:border-emerald-400/20' : ''
+              }`}
+            >
+              {christmasMode && (
+                <ChristmasLightsBar className="-mx-5 -mt-5 mb-2 border-b border-slate-200/40 dark:border-white/5 pb-2 bg-gradient-to-r from-red-500/5 via-emerald-500/5 to-amber-500/5" />
+              )}
               <div className="flex flex-col items-center text-center space-y-3">
                 {/* Avatar with Camera Trigger */}
                 <div className="relative group">
@@ -282,9 +299,123 @@ export const ProfilePage: React.FC = () => {
             </section>
 
             {/* Appearance & App Preferences */}
-            <section className="rounded-3xl glass-modern-card shadow-xl overflow-hidden divide-y divide-slate-200/60 dark:divide-white/[0.06] transition-colors">
+            <section
+              className={`rounded-3xl glass-modern-card shadow-xl overflow-hidden divide-y divide-slate-200/60 dark:divide-white/[0.06] transition-colors ${
+                christmasMode ? 'border border-red-500/20 dark:border-emerald-400/20' : ''
+              }`}
+            >
+              {christmasMode && (
+                <div className="px-4 py-2.5 bg-gradient-to-r from-red-500/10 via-emerald-500/10 to-amber-500/10 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-red-700 dark:text-emerald-300">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                    <span>Holiday Settings</span>
+                  </span>
+                  <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                    Christmas Edition
+                  </span>
+                </div>
+              )}
+
               {/* MagicUI Style Theme Switcher */}
               <AnimatedThemeToggle variant="large-card" />
+
+              {/* Snowfall Animation Controller (On / Off) */}
+              <button
+                type="button"
+                role="switch"
+                aria-checked={snowEnabled}
+                onClick={toggleSnow}
+                className="w-full flex items-center justify-between gap-3 cursor-pointer px-4 py-3.5 transition-colors hover:bg-slate-100/80 dark:hover:bg-white/5 focus:outline-none text-left"
+              >
+                <div className="flex items-center gap-3">
+                  <div
+                    className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                      snowEnabled
+                        ? 'bg-sky-500/15 text-sky-600 dark:text-sky-300'
+                        : 'bg-slate-200/70 dark:bg-white/5 text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    <Snowflake className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-slate-900 dark:text-white">
+                      Snow Animation
+                    </p>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                      {snowEnabled ? 'Falling snow is ON' : 'Falling snow is OFF'}
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  className={`relative flex h-6 w-12 shrink-0 items-center rounded-full p-0.5 transition-colors ${
+                    snowEnabled
+                      ? 'bg-emerald-600 dark:bg-emerald-500'
+                      : 'bg-slate-300 dark:bg-slate-700'
+                  }`}
+                >
+                  <motion.div
+                    className="h-5 w-5 rounded-full bg-white shadow-md flex items-center justify-center"
+                    animate={{ x: snowEnabled ? 24 : 0 }}
+                    transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                  >
+                    <Snowflake
+                      className={`w-3 h-3 ${
+                        snowEnabled ? 'text-sky-500' : 'text-slate-400'
+                      }`}
+                    />
+                  </motion.div>
+                </div>
+              </button>
+
+              {/* Christmas Theme Controller (On / Off) */}
+              <button
+                type="button"
+                role="switch"
+                aria-checked={christmasMode}
+                onClick={toggleChristmasMode}
+                className="w-full flex items-center justify-between gap-3 cursor-pointer px-4 py-3.5 transition-colors hover:bg-slate-100/80 dark:hover:bg-white/5 focus:outline-none text-left"
+              >
+                <div className="flex items-center gap-3">
+                  <div
+                    className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                      christmasMode
+                        ? 'bg-red-500/15 text-red-600 dark:text-red-400'
+                        : 'bg-slate-200/70 dark:bg-white/5 text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    <TreePine className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-slate-900 dark:text-white">
+                      Christmas Theme
+                    </p>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                      {christmasMode ? 'Festive holiday theme active' : 'Standard theme active'}
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  className={`relative flex h-6 w-12 shrink-0 items-center rounded-full p-0.5 transition-colors ${
+                    christmasMode
+                      ? 'bg-red-600 dark:bg-red-500'
+                      : 'bg-slate-300 dark:bg-slate-700'
+                  }`}
+                >
+                  <motion.div
+                    className="h-5 w-5 rounded-full bg-white shadow-md flex items-center justify-center"
+                    animate={{ x: christmasMode ? 24 : 0 }}
+                    transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                  >
+                    <TreePine
+                      className={`w-3 h-3 ${
+                        christmasMode ? 'text-emerald-600' : 'text-slate-400'
+                      }`}
+                    />
+                  </motion.div>
+                </div>
+              </button>
 
               {/* Terms & Conditions */}
               <Link

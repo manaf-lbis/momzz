@@ -11,6 +11,7 @@ import { LeftPanel } from './shared/components/navigation/LeftPanel';
 import { LeftPanelProvider, useLeftPanel } from './shared/context/LeftPanelContext';
 import { KineticSplash } from './shared/components/common/KineticSplash';
 import { ModernAppBackground } from './shared/components/common/FluidCanvasBackground';
+import { SnowfallOverlay } from './shared/components/common/SnowfallOverlay';
 import { useAuth } from './shared/hooks/useAuth';
 import { LEGAL_METADATA } from './shared/components/legal/legalContent';
 
@@ -77,6 +78,7 @@ export const App: React.FC = () => {
           <SocketProvider>
             <LeftPanelProvider>
               <ModernAppBackground />
+              <SnowfallOverlay />
               <AppLayout />
             </LeftPanelProvider>
           </SocketProvider>

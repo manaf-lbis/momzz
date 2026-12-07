@@ -5,6 +5,11 @@ type Theme = 'dark' | 'light';
 interface ThemeContextType {
   theme: Theme;
   toggleTheme: (event?: React.MouseEvent) => void;
+  christmasMode: boolean;
+  toggleChristmasMode: () => void;
+  snowEnabled: boolean;
+  toggleSnow: () => void;
+  setSnowEnabled: (enabled: boolean) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -80,6 +85,16 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return (saved === 'light' || saved === 'dark') ? saved : 'dark';
   });
 
+  const [christmasMode, setChristmasMode] = useState<boolean>(() => {
+    const saved = localStorage.getItem('garagehub_christmas_mode');
+    return saved === null ? true : saved === 'true';
+  });
+
+  const [snowEnabled, setSnowEnabled] = useState<boolean>(() => {
+    const saved = localStorage.getItem('garagehub_snow_enabled');
+    return saved === null ? true : saved === 'true';
+  });
+
   const [ripple, setRipple] = useState<{
     active: boolean;
     origin: { x: number; y: number };
@@ -98,6 +113,30 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
     localStorage.setItem('garagehub_theme', theme);
   }, [theme]);
+
+  // Apply Christmas theme class
+  useEffect(() => {
+    const root = document.documentElement;
+    if (christmasMode) {
+      root.classList.add('christmas');
+    } else {
+      root.classList.remove('christmas');
+    }
+    localStorage.setItem('garagehub_christmas_mode', String(christmasMode));
+  }, [christmasMode]);
+
+  // Persist snow preference
+  useEffect(() => {
+    localStorage.setItem('garagehub_snow_enabled', String(snowEnabled));
+  }, [snowEnabled]);
+
+  const toggleChristmasMode = useCallback(() => {
+    setChristmasMode((prev) => !prev);
+  }, []);
+
+  const toggleSnow = useCallback(() => {
+    setSnowEnabled((prev) => !prev);
+  }, []);
 
   const toggleTheme = useCallback((event?: React.MouseEvent) => {
     const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark';
@@ -121,7 +160,17 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider
+      value={{
+        theme,
+        toggleTheme,
+        christmasMode,
+        toggleChristmasMode,
+        snowEnabled,
+        toggleSnow,
+        setSnowEnabled,
+      }}
+    >
       {children}
       <ThemeRippleOverlay
         active={ripple.active}
