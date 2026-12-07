@@ -1,0 +1,37 @@
+MOMZ'Z AUTO GARAGE - CHRISTMAS THEME REVERT NOTES
+====================================================
+Created: 2026-12-07
+Active Branch: main (Christmas theme is currently ACTIVE)
+
+IMPORTANT COMMIT HASHES
+-----------------------
+1. Christmas Merge Commit (on main):
+   Full Hash:  a35c3208caa72400c0ec11de92745d6a52ff57a7
+   Short Hash: a35c320
+
+2. Christmas Feature Commit (on branch feature/christmas-theme):
+   Full Hash:  a3b548a40c93484b2443e3f78ca9df69e5e9aa18
+   Short Hash: a3b548a
+
+3. Pre-Christmas Main Commit (original version before Christmas):
+   Full Hash:  86a7dea8c70a6b345ebb725d2e03ff5e9e2c19c6
+   Short Hash: 86a7dea
+
+
+HOW TO REVERT AFTER CHRISTMAS (RECOMMENDED - SAFE FOR SHARED HISTORY)
+---------------------------------------------------------------------
+Run this command on `main` to cleanly undo the Christmas theme merge commit:
+
+    git checkout main
+    git revert -m 1 a35c3208caa72400c0ec11de92745d6a52ff57a7
+
+(This creates a new revert commit that restores everything back to the
+pre-Christmas version `86a7dea` without rewriting git history.)
+
+
+ALTERNATIVE: HARD RESET TO PRE-CHRISTMAS VERSION (ONLY IF NOT PUSHED / LOCAL ONLY)
+----------------------------------------------------------------------------------
+If you want to completely erase the merge locally (rewrites history):
+
+    git checkout main
+    git reset --hard 86a7dea8c70a6b345ebb725d2e03ff5e9e2c19c6
