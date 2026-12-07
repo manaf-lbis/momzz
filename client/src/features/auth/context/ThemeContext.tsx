@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
 type Theme = 'dark' | 'light';
+export type SnowIntensity = 'gentle' | 'normal' | 'blizzard';
 
 interface ThemeContextType {
   theme: Theme;
@@ -10,6 +11,8 @@ interface ThemeContextType {
   snowEnabled: boolean;
   toggleSnow: () => void;
   setSnowEnabled: (enabled: boolean) => void;
+  snowIntensity: SnowIntensity;
+  setSnowIntensity: (intensity: SnowIntensity) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -95,6 +98,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return saved === null ? true : saved === 'true';
   });
 
+  const [snowIntensity, setSnowIntensity] = useState<SnowIntensity>(() => {
+    const saved = localStorage.getItem('garagehub_snow_intensity');
+    return saved === 'gentle' || saved === 'normal' || saved === 'blizzard' ? saved : 'normal';
+  });
+
   const [ripple, setRipple] = useState<{
     active: boolean;
     origin: { x: number; y: number };
@@ -129,6 +137,10 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     localStorage.setItem('garagehub_snow_enabled', String(snowEnabled));
   }, [snowEnabled]);
+
+  useEffect(() => {
+    localStorage.setItem('garagehub_snow_intensity', snowIntensity);
+  }, [snowIntensity]);
 
   const toggleChristmasMode = useCallback(() => {
     setChristmasMode((prev) => !prev);
@@ -169,6 +181,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         snowEnabled,
         toggleSnow,
         setSnowEnabled,
+        snowIntensity,
+        setSnowIntensity,
       }}
     >
       {children}

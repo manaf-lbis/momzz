@@ -11,7 +11,12 @@ import { AnimatedThemeToggle } from '../../../shared/components/magicui/Animated
 import { Meteors } from '../../../shared/components/magicui/Meteors';
 import { TermsAndConditionsModal } from '../../../shared/components/legal/TermsAndConditionsModal';
 import { useTheme } from '../context/ThemeContext';
-import { SantaClausIllustration, ChristmasLightsBar } from '../../../shared/components/christmas/SantaClausIllustration';
+import {
+  SantaClausIllustration,
+  ChristmasLightsBar,
+  ChristmasTreeWithGifts,
+  ChristmasCountdownBadge,
+} from '../../../shared/components/christmas/SantaClausIllustration';
 
 export const AuthPage = () => {
   const { christmasMode } = useTheme();
@@ -132,13 +137,17 @@ export const AuthPage = () => {
         >
           {christmasMode ? (
             <div className="flex flex-col items-center">
-              <div className="relative flex items-center justify-center mb-2">
+              <div className="relative flex items-end justify-center gap-3 mb-2">
+                <ChristmasTreeWithGifts className="opacity-95" />
                 <SantaClausIllustration />
               </div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/15 dark:bg-red-500/20 border border-red-500/30 text-red-700 dark:text-red-300 text-[10px] font-mono font-bold uppercase tracking-wider mb-2">
-                <Sparkles className="w-3 h-3 text-amber-500" />
-                <span>Season&apos;s Greetings • Happy Holidays</span>
-              </span>
+              <div className="flex flex-wrap items-center justify-center gap-2 mb-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/15 dark:bg-red-500/20 border border-red-500/30 text-red-700 dark:text-red-300 text-[10px] font-mono font-bold uppercase tracking-wider">
+                  <Sparkles className="w-3 h-3 text-amber-500" />
+                  <span>Click Santa • Happy Holidays</span>
+                </span>
+                <ChristmasCountdownBadge />
+              </div>
             </div>
           ) : (
             <img

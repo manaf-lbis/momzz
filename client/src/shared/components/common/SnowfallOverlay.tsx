@@ -19,7 +19,7 @@ interface Snowflake {
  * `snowEnabled` in ThemeContext. Respects `prefers-reduced-motion`.
  */
 export const SnowfallOverlay: React.FC = () => {
-  const { snowEnabled, theme } = useTheme();
+  const { snowEnabled, snowIntensity, theme } = useTheme();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -37,13 +37,20 @@ export const SnowfallOverlay: React.FC = () => {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const flakeCount = Math.min(75, Math.max(32, Math.floor(width / 22)));
+    const densityFactor =
+      snowIntensity === 'gentle' ? 36 : snowIntensity === 'blizzard' ? 12 : 22;
+    const maxFlakes =
+      snowIntensity === 'gentle' ? 40 : snowIntensity === 'blizzard' ? 130 : 75;
+    const speedMultiplier =
+      snowIntensity === 'gentle' ? 0.7 : snowIntensity === 'blizzard' ? 1.55 : 1;
+
+    const flakeCount = Math.min(maxFlakes, Math.max(20, Math.floor(width / densityFactor)));
     const flakes: Snowflake[] = Array.from({ length: flakeCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
       radius: 1.4 + Math.random() * 2.8,
-      speedY: 0.55 + Math.random() * 1.15,
-      speedX: (Math.random() - 0.5) * 0.4,
+      speedY: (0.55 + Math.random() * 1.15) * speedMultiplier,
+      speedX: (Math.random() - 0.5) * 0.4 * speedMultiplier,
       opacity: 0.35 + Math.random() * 0.55,
       swayOffset: Math.random() * Math.PI * 2,
       swaySpeed: 0.01 + Math.random() * 0.02,
@@ -110,7 +117,7 @@ export const SnowfallOverlay: React.FC = () => {
       window.removeEventListener('resize', handleResize);
       window.cancelAnimationFrame(animationFrameId);
     };
-  }, [snowEnabled, theme]);
+  }, [snowEnabled, snowIntensity, theme]);
 
   if (!snowEnabled) return null;
 

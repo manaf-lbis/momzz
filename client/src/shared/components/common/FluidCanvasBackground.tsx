@@ -31,8 +31,8 @@ export const ModernAppBackground: React.FC = () => {
         className={`absolute inset-0 transition-opacity duration-700 ${
           christmasMode
             ? isDark
-              ? 'bg-gradient-to-br from-[#06110e] via-[#081512] to-[#14090c]'
-              : 'bg-gradient-to-br from-[#fdf8f7] via-[#f6faf8] to-[#fdf3f2]'
+              ? 'bg-gradient-to-br from-[#070a12] via-[#090d16] to-[#0b0e17]'
+              : 'bg-gradient-to-br from-[#fcfcfd] via-[#f8fafc] to-[#f5f7fa]'
             : isDark
               ? 'bg-[#080911]'
               : 'bg-gradient-to-br from-[#fbf8f7] via-[#f7f3f1] to-[#f4eeea]'
@@ -97,11 +97,11 @@ export const ModernAppBackground: React.FC = () => {
         }}
       />
 
-      {/* ── Christmas Festive Ambient Glows ── */}
+      {/* ── Christmas Festive Ambient Glows (subtle edge accents for crisp visibility) ── */}
       {christmasMode && isDark && (
         <>
-          <div className="absolute -top-32 -left-32 w-[420px] sm:w-[580px] h-[420px] sm:h-[580px] rounded-full blur-[110px] pointer-events-none bg-emerald-700/20" />
-          <div className="absolute -bottom-36 -right-36 w-[440px] sm:w-[620px] h-[440px] sm:h-[620px] rounded-full blur-[120px] pointer-events-none bg-red-700/20" />
+          <div className="absolute -top-40 -left-40 w-[380px] sm:w-[500px] h-[380px] sm:h-[500px] rounded-full blur-[120px] pointer-events-none bg-emerald-500/[0.07]" />
+          <div className="absolute -bottom-40 -right-40 w-[400px] sm:w-[520px] h-[400px] sm:h-[520px] rounded-full blur-[120px] pointer-events-none bg-red-500/[0.07]" />
         </>
       )}
 
@@ -109,13 +109,13 @@ export const ModernAppBackground: React.FC = () => {
       {!isDark && (
         <>
           <div
-            className={`absolute -top-32 -left-32 w-[380px] sm:w-[550px] h-[380px] sm:h-[550px] rounded-full blur-[90px] sm:blur-[110px] pointer-events-none ${
-              christmasMode ? 'bg-emerald-300/25' : 'bg-rose-300/25'
+            className={`absolute -top-32 -left-32 w-[380px] sm:w-[550px] h-[380px] sm:h-[550px] rounded-full blur-[100px] sm:blur-[120px] pointer-events-none ${
+              christmasMode ? 'bg-sky-200/20' : 'bg-rose-300/25'
             }`}
           />
           <div
             className={`absolute -bottom-36 -right-36 w-[420px] sm:w-[600px] h-[420px] sm:h-[600px] rounded-full blur-[100px] sm:blur-[120px] pointer-events-none ${
-              christmasMode ? 'bg-red-300/25' : 'bg-amber-200/35'
+              christmasMode ? 'bg-rose-200/20' : 'bg-amber-200/35'
             }`}
           />
           <div
